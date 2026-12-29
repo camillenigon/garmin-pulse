@@ -1,0 +1,60 @@
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Testing and quality
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+tokens/
+*.pem
+*.key
+
+# Garmin personal data
+data/private/
+*.fit
+*.tcx
+*.gpx
+
+# Database storage and backups
+postgres_data/
+backups/
+*.dump
+*.backup
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+data/
+
+models/
+
+reports/
+
+.ipynb_checkpoints/
+
+.env.tmp.*
