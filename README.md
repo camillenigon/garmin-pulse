@@ -214,6 +214,7 @@ LIMIT 30;
 
 ### Technical documentation
 
+- [Understanding the installation](docs/installation-walkthrough.md) — A step-by-step explanation of what happens when you run `./install.sh`, from Python dependencies to PostgreSQL initialization, migrations and database verification.
 - [Installation](docs/installation/guide.md)
 - [Architecture](docs/architecture/overview.md)
 - [Database](docs/database/guide.md)
