@@ -90,3 +90,10 @@ pgdata/
 *.partial
 *.swp
 *~
+
+# Additional database distribution privacy rules
+*.dump.sha256
+*.env.local
+*.token.json
+/garmin-export/
+/private-data/

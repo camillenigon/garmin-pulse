@@ -34,3 +34,26 @@ check:
 
 test-db:
 	./tests/integration/test_database.sh
+
+.PHONY: install db-init db-start db-stop db-status db-verify db-backup
+
+install:
+	./install.sh
+
+db-init:
+	./garmin db init
+
+db-start:
+	./garmin db start
+
+db-stop:
+	./garmin db stop
+
+db-status:
+	./garmin db status
+
+db-verify:
+	./garmin db verify
+
+db-backup:
+	./garmin db backup

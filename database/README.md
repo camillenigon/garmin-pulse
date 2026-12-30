@@ -1,24 +1,17 @@
 # Garmin Pulse database
 
-The database implementation will use PostgreSQL 18.
+## Documentation
 
-## Planned schemas
+- [Database administration](../docs/database/guide.md)
+- [Data dictionary](../docs/database/data-dictionary.md)
+- [Backup and recovery](../docs/database/recovery.md)
 
-| Schema | Responsibility |
-|---|---|
-| meta | Schema versions and installation metadata |
-| raw | Original Garmin responses and archives |
-| core | Normalized Garmin entities |
-| analytics | Analytical SQL views |
-| ops | Ingestion history and operational status |
+## Migration rules
 
-## Directories
+Migration files are applied in numerical order.
 
-- migrations: ordered, version-controlled database migrations
-- views: analytical SQL definitions
-- tests: database validation procedures
+Applied migrations must not be modified.
 
-Applied migrations must not be edited.
 Structural changes require new migration files.
 
-No personal database contents are distributed with this project.
+Personal database contents are never distributed with this repository.
