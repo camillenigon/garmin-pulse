@@ -2,6 +2,13 @@
 
 ## 1. Prerequisites
 
+New to Garmin Pulse?
+
+Start with the [Prerequisites guide](prerequisites.md).
+
+The application requires Python 3.14, which can be installed
+and managed through uv.
+
 Install Git, uv and a container runtime.
 
 The primary development environment is macOS with Podman.
@@ -19,6 +26,18 @@ podman info
 Ensure the Podman machine is running.
 
 ## 2. Installation
+
+Download the repository if you have not already done so:
+
+```bash
+git clone https://github.com/camillenigon/garmin-pulse.git
+cd garmin-pulse
+```
+
+Ensure your container runtime is running.
+
+If you need a different port or container engine, review
+Section 3 before running the installer.
 
 From the repository root:
 
@@ -123,3 +142,10 @@ uv sync --locked
 ./garmin db migrate
 ./garmin db verify
 ```
+
+## 10. Next steps
+
+- [Your first Garmin Pulse session](first-run.md)
+- [Everyday usage](../usage/daily-usage.md)
+- [Troubleshooting](troubleshooting.md)
+- [Development environment](development.md)

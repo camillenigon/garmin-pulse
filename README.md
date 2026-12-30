@@ -50,13 +50,84 @@ flowchart TD
 
 ## Quick start
 
-From the repository root:
+Garmin Pulse currently runs from Terminal on macOS.
+
+The application uses Python 3.14 and a local PostgreSQL 18
+database managed through a container runtime.
+
+You do not need to install PostgreSQL separately.
+
+### 1. Install prerequisites
+
+You will need:
+
+- Git
+- uv
+- Python 3.14
+- Podman with a running machine
+
+New to these tools?
+
+Follow the [step-by-step prerequisites guide](docs/installation/prerequisites.md).
+
+Podman is the primary development runtime.
+Docker compatibility requires independent testing.
+
+### 2. Download Garmin Pulse
+
+Open Terminal and run:
+
+```bash
+git clone https://github.com/camillenigon/garmin-pulse.git
+cd garmin-pulse
+```
+
+### 3. Install Garmin Pulse
 
 ```bash
 ./install.sh
 ```
 
-Installation does not require Garmin credentials.
+The installer prepares the Python environment, generates private
+database credentials, provisions PostgreSQL and applies database
+migrations.
+
+No Garmin credentials are required for installation.
+
+You do not need to create a `.env` file.
+
+### 4. Verify installation
+
+```bash
+./garmin --version
+./garmin doctor
+./garmin db status
+./garmin db verify
+./garmin db migrations
+```
+
+The doctor command checks prerequisites.
+Database verification is performed separately.
+
+### 5. Import your first measurements
+
+If you have a Garmin Personal API key:
+
+```bash
+./garmin configure
+./garmin import activities
+./garmin sync --days 30
+./garmin coverage
+```
+
+Use your own Garmin account and API credentials.
+
+### 6. Continue exploring
+
+- [Complete installation guide](docs/installation/guide.md)
+- [Your first Garmin Pulse session](docs/installation/first-run.md)
+- [Everyday usage and commands](docs/usage/daily-usage.md)
+- [Troubleshooting](docs/installation/troubleshooting.md)
 
 ## Configure Garmin
 
@@ -133,6 +204,15 @@ LIMIT 30;
 ```
 
 ## Documentation
+
+### Getting started
+
+- [Prerequisites](docs/installation/prerequisites.md)
+- [First run](docs/installation/first-run.md)
+- [Everyday usage](docs/usage/daily-usage.md)
+- [Developer setup](docs/installation/development.md)
+
+### Technical documentation
 
 - [Installation](docs/installation/guide.md)
 - [Architecture](docs/architecture/overview.md)
