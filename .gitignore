@@ -1,60 +1,92 @@
+# ============================================================
+# Garmin Pulse
+# ============================================================
 
 # Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
-dist/
 build/
+dist/
 
-# Testing and quality
+# Development
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
-.mypy_cache/
+.ipynb_checkpoints/
 
-# Credentials and secrets
+# Local configuration
 .env
 .env.*
 !.env.example
-secrets/
+.local/
+.runtime/
+.private/
+
+# Credentials and authentication
 credentials/
+secrets/
 tokens/
 *.pem
 *.key
+*.token
+*.p12
+*.pfx
+.streamlit/secrets.toml
 
-# Garmin personal data
-data/private/
+# Personal Garmin measurements
+/data/
+/imports/
+/exports/
+/private/
 *.fit
 *.tcx
 *.gpx
+*.parquet
 
-# Database storage and backups
+# Garmin account archives
+*.zip
+
+# PostgreSQL storage
 postgres_data/
-backups/
+pgdata/
+
+# Database backups
+/backups/
+/recovery/
 *.dump
 *.backup
 *.sqlite
+*.sqlite3
 *.db
 
-# Logs
-logs/
+# Logs and reports
+/logs/
+/reports/
 *.log
 
-# macOS
-.DS_Store
+# Local models
+/models/
 
-# IDE
+# Local AI configuration
+/config/system_prompt.txt
+/config/personal_preferences.json
+
+# Editors
 .vscode/
 .idea/
 
-data/
+# macOS
+.DS_Store
+.AppleDouble
+._*
 
-models/
-
-reports/
-
-.ipynb_checkpoints/
-
-.env.tmp.*
+# Temporary files
+*.tmp
+*.partial
+*.swp
+*~
