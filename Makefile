@@ -29,3 +29,8 @@ check:
 	uv run --locked ruff check .
 	uv run --locked ruff format --check .
 	uv run --locked pytest
+
+.PHONY: test-db
+
+test-db:
+	./tests/integration/test_database.sh
