@@ -258,3 +258,84 @@ Garmin Pulse is an independent project and is not affiliated with Garmin.
 
 The software is intended for personal data exploration, not medical
 diagnosis.
+
+<!-- GARMIN_PULSE_DASHBOARD_START -->
+## Interactive Dashboard
+
+Garmin Pulse includes a native **Streamlit dashboard** for exploring
+personal Garmin health, wellness and activity data.
+
+The dashboard uses PostgreSQL, Pandas and interactive Plotly charts,
+with an isolated synthetic Demo Mode that does not require a Garmin
+account or database connection.
+
+### Features
+
+- Interactive health and activity dashboards
+- Resting and sleeping heart-rate trends
+- Sleep duration and sleep score
+- Stress and Body Battery analysis
+- Steps and calorie measurements
+- Running, walking and cycling analytics
+- Monthly health statistics
+- Configurable date ranges
+- Manual Garmin synchronization
+- Optional activity import
+- Database inventory and diagnostics
+- Dataset and measurement coverage
+- CSV exports
+- Isolated Demo Mode with 365 days of synthetic data
+
+### Quick start
+
+Install the dashboard dependencies:
+
+```bash
+uv sync --group dashboard
+```
+
+Start the application:
+
+```bash
+./start-dashboard.sh
+```
+
+Open the dashboard:
+
+```text
+http://127.0.0.1:8501
+```
+
+### Operating modes
+
+| Mode | Description |
+|---|---|
+| Demo Mode | Synthetic measurements without database or Garmin access |
+| Personal Mode | Existing PostgreSQL health and activity data |
+
+Demo Mode is enabled by default.
+
+Disable Demo Mode in the sidebar to explore your personal data.
+
+### Synchronization
+
+Use **Get Latest Data** to refresh recent Garmin measurements using
+the existing ingestion engine.
+
+The default configuration refreshes seven days of daily wellness
+and sleep summaries.
+
+Activity import is optional.
+
+Dashboard analytical queries use read-only database transactions.
+Explicit synchronization can write data through the existing
+ingestion engine.
+
+### Documentation
+
+See the [Dashboard documentation](docs/dashboard.md) for installation,
+architecture, configuration, measurement definitions, synchronization,
+database integration, troubleshooting, known limitations and the
+development roadmap.
+
+<!-- GARMIN_PULSE_DASHBOARD_END -->
