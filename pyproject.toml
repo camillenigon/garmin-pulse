@@ -21,6 +21,11 @@ build-backend = "hatchling.build"
 packages = ["src/garmin_pulse"]
 
 [dependency-groups]
+dashboard = [
+    "pandas>=2.3,<4",
+    "plotly>=6,<7",
+    "streamlit>=1.55,<2",
+]
 dev = [
     "pytest>=9,<10",
     "ruff>=0.14,<1",

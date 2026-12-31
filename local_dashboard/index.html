@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garmin Pulse</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+
+<aside>
+    <div class="brand">
+        <svg viewBox="0 0 44 44" width="38" height="38">
+            <rect width="44" height="44" rx="11" fill="#dc2626"/>
+            <path d="M5 23H14L19 10L25 34L30 23H39"
+                  stroke="white" fill="none" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>Garmin <b>Pulse</b><small>LOCAL ANALYTICS</small></div>
+    </div>
+
+    <nav id="navigation"></nav>
+
+    <div class="sidebar-footer">
+        LOCAL WORKSPACE<br>
+        <strong>macOS · Garmin Pulse</strong>
+    </div>
+</aside>
+
+<main>
+    <header>
+        <div>
+            <strong id="connection">Initializing</strong>
+            <small id="lastSync">Local dashboard</small>
+        </div>
+
+        <div class="actions">
+            <label class="toggle">
+                <input type="checkbox" id="demo">
+                Demo Mode
+            </label>
+            <button class="primary" id="sync">
+                ↻ Get Latest Data
+            </button>
+        </div>
+    </header>
+
+    <section class="workspace">
+
+        <div id="banner" hidden>
+            DEMO MODE — Synthetic measurements only.
+            No connection to Garmin Connect or personal data.
+        </div>
+
+        <div id="progress" hidden>
+            <strong id="stage">Synchronizing...</strong>
+            <progress></progress>
+        </div>
+
+        <div id="message" role="status" hidden></div>
+
+        <div class="heading">
+            <div>
+                <h1 id="title">Dashboard</h1>
+                <p id="subtitle">Personal activity and health overview</p>
+            </div>
+
+            <div class="actions">
+                <select id="range" aria-label="Date range">
+                    <option value="1">Today</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="180">Last 6 months</option>
+                    <option value="365">Last 365 days</option>
+                    <option value="0">All available data</option>
+                </select>
+
+                <button id="refresh">Refresh view</button>
+            </div>
+        </div>
+
+        <div id="content"></div>
+
+        <footer>
+            Garmin Pulse · Local-first analytics · No external dashboard services
+        </footer>
+    </section>
+</main>
+
+</body>
+</html>
